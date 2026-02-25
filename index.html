@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Price Negotiation Chatbot</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>AI Price Negotiation E-Commerce</h1>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#">Products</a>
+            <a href="#">Login</a>
+            <a href="#">Signup</a>
+        </nav>
+    </header>
+
+    <!-- Products Section -->
+    <section class="products">
+
+        <div class="product-card">
+            <img src="https://via.placeholder.com/150">
+            <h3>Smartphone</h3>
+            <p>Original Price: ₹20000</p>
+            <button onclick="openChat('Smartphone',20000)">Negotiate Price</button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://via.placeholder.com/150">
+            <h3>Laptop</h3>
+            <p>Original Price: ₹50000</p>
+            <button onclick="openChat('Laptop',50000)">Negotiate Price</button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://via.placeholder.com/150">
+            <h3>Headphones</h3>
+            <p>Original Price: ₹3000</p>
+            <button onclick="openChat('Headphones',3000)">Negotiate Price</button>
+        </div>
+
+    </section>
+
+    <!-- Chatbot -->
+    <div class="chatbot" id="chatbot">
+        <div class="chat-header">
+            AI Negotiation Chatbot
+            <span onclick="closeChat()">X</span>
+        </div>
+
+        <div class="chat-body" id="chat-body">
+        </div>
+
+        <div class="chat-footer">
+            <input type="text" id="user-input" placeholder="Enter your price">
+            <button onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+
+<script>
+
+let originalPrice = 0;
+let minPrice = 0;
+
+function openChat(product, price)
+{
+    document.getElementById("chatbot").style.display="block";
+    originalPrice = price;
+    minPrice = price * 0.7;
+
+    document.getElementById("chat-body").innerHTML =
+    "<p class='bot'>Bot: Original price is ₹"+price+
+    ". Offer your price.</p>";
+}
+
+function closeChat()
+{
+    document.getElementById("chatbot").style.display="none";
+}
+
+function sendMessage()
+{
+    let input = document.getElementById("user-input").value;
+    let chat = document.getElementById("chat-body");
+
+    chat.innerHTML += "<p class='user'>You: ₹"+input+"</p>";
+
+    if(input >= minPrice)
+    {
+        chat.innerHTML += "<p class='bot'>Bot: Deal accepted at ₹"+input+"</p>";
+    }
+    else
+    {
+        let counter = Math.floor((Number(input)+originalPrice)/2);
+        chat.innerHTML += "<p class='bot'>Bot: I can offer ₹"+counter+"</p>";
+    }
+
+    document.getElementById("user-input").value="";
+}
+
+</script>
+
+</body>
+</html>
